@@ -1,0 +1,4 @@
+# Keep indexed normative file hashes identical across checkout environments.
+standards/*.md -text
+references/YISOW_Icon_Design_Language_v0.1.md -text
+references/macOS-DMG-installation.md -text
