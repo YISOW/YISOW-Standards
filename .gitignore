@@ -1,2 +1,5 @@
 # Local provenance and pre-cleanup backups are never published.
 /.local/
+
+# Local verbatim third-party official docs (Huawei/Google/Microsoft/Apple) stay local-only.
+/official-docs/

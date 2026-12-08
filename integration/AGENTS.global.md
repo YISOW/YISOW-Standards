@@ -16,3 +16,8 @@
 - macOS DMG 任务另读 references/macOS-DMG-installation.md，核对适用协议、拖拽窗口、背景说明及安装实际体验。
 - 依据实际日志与路径区分产品缺陷、工具/夹具故障、环境阻断和根因未明；没有新信息时调整策略，保留重要失败经验。长期任务只在重要节点更新已有权威状态入口，报告聚焦异常、阻断、未验证风险和必要决定。（ADS-001 第5/11/13章；ADS-002 COD-02—05/12）
 - 本库不可读时明确缺失；使用当前项目可读的、来源与版本可核实的原文副本和有效授权记录，继续独立且已授权的工作，不凭记忆补造或宣称完整合规。按需加载不降低原文效力。
+
+## 双支柱门禁与 8 条硬熔断（`ADS V2.0` + `YISOW-UI-GATE V1.0` + `YISOW-CODE-GATE V1.0`）
+
+- 现行双支柱门禁总表：`standards/ADS-v2.0-draft.md`、`standards/YISOW-UI-GATE-v1.0.md`（106 条四端官方 UI 设计门禁，分 L1/L2/L3 三层）与 `standards/YISOW-CODE-GATE-v1.0.md`（25 条代码开发门禁）；交付前必过共享硬门禁 `<YISOW_TOOLCHAIN_ROOT>/Verify-YisowGate.ps1 -ProjectPath "<项目根>" -Strict`。
+- 默认假设用户零技术审核能力：任何新界面动工前必先对照目标平台官方规范完成 L2 组件/Token 映射；遇官方组件崩溃或权限受限立刻停下上报（`BREAK-1`），连续 2 轮不收敛交用户拍板（`BREAK-2`），严禁私改门禁或用假数据占位冒充完成（`BREAK-5`/`BREAK-6`），重上下文任务优先派子代理（`BREAK-7`），升级与数据不可损（`BREAK-8`）。

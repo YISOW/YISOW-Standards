@@ -16,10 +16,15 @@ YISOW 开发规范的唯一维护源。原文、状态、授权与加载规则�
 | [ADS-002 V0.6 · Beta 修订2](standards/ADS-002-v0.6-beta-r2.md) | 历史工作副本 | 自动外部协作相关流程已被修订3替代，不作为当前调用依据 |
 | [ADS-002 V0.6 · Beta 修订1](standards/ADS-002-v0.6-beta-r1.md) | 历史工作副本 | 记录 COD-10 的10.9—10.16 首次增补。 |
 | [ADS-002 V0.6 基线原文](standards/ADS-002-v0.6-review.md) | 完整整合审阅原文 | 按原字节保存，供来源与历史核验。 |
+| [ADS V2.0（本地总纲草案）](standards/ADS-v2.0-draft.md) | 现行双支柱总纲草案 | 精简 8 条硬熔断（`BREAK-1`~`BREAK-8`），绑定 UI 门禁与代码门禁双支柱 |
+| [YISOW-UI-GATE V1.0](standards/YISOW-UI-GATE-v1.0.md) | 四端官方 UI 设计门禁总名单 | 106 条官方规则 + 20 条高危坑点（HarmonyOS/Android/Windows/macOS，L1/L2/L3 三层） |
+| [YISOW-CODE-GATE V1.0](standards/YISOW-CODE-GATE-v1.0.md) | 跨平台代码开发门禁总名单 | 25 条工程/安全/零假数据/无损迁移/构建单测/AI 协作门禁 |
 | [YISOW-IDL V0.1](references/YISOW_Icon_Design_Language_v0.1.md) | 既有图标专项审阅原文 | 参考资料，未确认正式批准；不覆盖项目已批准图标、身份与设计 |
 | [macOS DMG 安装展示要求](references/macOS-DMG-installation.md) | 用户已批准的安装展示补充 | macOS DMG 拖拽安装任务读取，沿用已有项目有效决定 |
 | MEDIA-001 与 MODEL-001 V0.1 | 项目限定试用 | 从获准项目及其批准入口取得适用原文和记录 |
 | 本 README、AGENTS.md、integration/ 与 references/README.md | 路由、授权及部署说明 | 非新增正式规范，不取代原文，不降低适用条款 |
+
+四端平台参考卡：[HarmonyOS](standards/platforms/harmonyos-ref.md)、[Android](standards/platforms/android-ref.md)、[Windows](standards/platforms/windows-ref.md)、[macOS](standards/platforms/macos-ref.md)。
 
 两份 ADS 基线来自用户提供并在既有项目保存的完整文件，已核对多个既有副本的 SHA-256 一致；原项目文件不改动。具体个人路径、聊天标识及原始授权对话保留在已有私人来源记录或本地备份中，不作为公开读取的依赖。
 
@@ -62,6 +67,7 @@ YISOW 开发规范的唯一维护源。原文、状态、授权与加载规则�
 8. 2026-11-14 至 2026-11-18：用户批准媒体与模型的限定试用，以及相关项目的统一协调。专项范围、适用对象、证据和后续许可由受控项目记录维护。
 9. 2026-11-23：用户确认以可交付成果连续推进并集中验收，以及通过真实工作流核对用户所见结果，两项进入 ADS-002 V0.6 Beta 修订4。
 10. 2026-11-24：用户批准 ADS-001 V1.5 和 ADS-002 V0.6 Beta 修订5 的本次内容和公开同步。ADS-001 V1.5 正式生效，ADS-002 修订5在已批准范围内全局 Beta 试用。同步限核对通过的去标识规范与路由。现有项目和其他操作依各自授权。
+11. 2026-12-08：用户批准公开同步 `YISOW-UI-GATE V1.0`（106 条四端官方 UI 门禁）、`YISOW-CODE-GATE V1.0`（25 条代码开发门禁）、四端平台参考卡（`standards/platforms/`）与 `ADS V2.0` 草案更新，并指示由 Codex 确认遵守后推送公开仓库；历史原文逐字保留，第三方官方原文副本（`/official-docs/`）与本地备份（`/.local/`）通过 `.gitignore` 严格留存本地不公开。
 V0.6 原文的“等待批准”“只限项目试用”和 V1.3 引用保持历史原状。当前授权由以上新记录补充：全局 **Beta 试用**，不是正式生效；产品标准引用统一按正式 ADS-001 V1.5 判断。若用户撤销、缩小试用或指定新版，按新指令调整索引与入口，不悄悄改写历史原文。
 
 当前按上表读取 ADS-001 V1.5 和 ADS-002 V0.6 Beta 修订5。下表和 Reference 的节号适用现行版本。历史原文中的固定引用用于追溯，专项批准范围依项目已核实的记录。
