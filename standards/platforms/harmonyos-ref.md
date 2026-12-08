@@ -32,3 +32,9 @@
 ## 4. 服务卡片（`@kit.FormKit`）
 - `onAddForm` **严禁** `async/await` 网络请求，必须在 **5 秒内同步返回**本地缓存 `formBindingData.createFormBindingData(...)`，再异步调 `formProvider.updateForm(formId, ...)`；
 - `updateDuration` 最小为 `1`（30 分钟）；`FormExtensionAbility` 属独立短生命周期进程，`formId` 与快照须持久化到共享 `Preferences`。
+
+## 5. CLI 构建与真机安装避坑
+- `hvigorw` 同步与构建默认加 `--no-daemon`，避免守护进程模式超时。
+- `DEVECO_SDK_HOME` 指向 `<DEVECO_STUDIO_ROOT>/sdk`（不要指向 `sdk/default`）。
+- `PackageHap` 签名阶段必须配置有效 `JAVA_HOME`（JDK / JBR）并加入 `PATH`，否则报 `spawn java ENOENT`。
+- Windows Git Bash 下 `hdc install` 传入绝对路径易被错误拼接，应切换到 HAP 目录用相对路径或改用 PowerShell 执行。

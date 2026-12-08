@@ -19,5 +19,5 @@
 
 ## 双支柱门禁与 8 条硬熔断（`ADS V2.0` + `YISOW-UI-GATE V1.0` + `YISOW-CODE-GATE V1.0`）
 
-- 现行双支柱门禁总表：`standards/ADS-v2.0-draft.md`、`standards/YISOW-UI-GATE-v1.0.md`（106 条四端官方 UI 设计门禁，分 L1/L2/L3 三层）与 `standards/YISOW-CODE-GATE-v1.0.md`（25 条代码开发门禁）；交付前必过共享硬门禁 `<YISOW_TOOLCHAIN_ROOT>/Verify-YisowGate.ps1 -ProjectPath "<项目根>" -Strict`。
-- 默认假设用户零技术审核能力：任何新界面动工前必先对照目标平台官方规范完成 L2 组件/Token 映射；遇官方组件崩溃或权限受限立刻停下上报（`BREAK-1`），连续 2 轮不收敛交用户拍板（`BREAK-2`），严禁私改门禁或用假数据占位冒充完成（`BREAK-5`/`BREAK-6`），重上下文任务优先派子代理（`BREAK-7`），升级与数据不可损（`BREAK-8`）。
+- 现行双支柱门禁总表：`standards/ADS-v2.0-draft.md`、`standards/YISOW-UI-GATE-v1.0.md`（106 条四端官方 UI 设计门禁，分 L1/L2/L3 三层）与 `standards/YISOW-CODE-GATE-v1.0.md`（28 条代码开发门禁）；交付前必过共享硬门禁 `<YISOW_TOOLCHAIN_ROOT>/Verify-YisowGate.ps1 -ProjectPath "<项目根>" -Strict`。
+- 默认假设用户零技术审核能力：中大型能力开工前先搜开源现成底座，能合规复用绝不从零硬造，并诚实标明上游归属（`BREAK-3`）；任何新界面动工前必先对照目标平台官方规范完成 L2 组件/Token 映射；遇官方组件崩溃或权限受限立刻停下上报（`BREAK-1`），连续 2 轮不收敛交用户拍板（`BREAK-2`），严禁私改门禁或用假数据占位冒充完成（`BREAK-5`/`BREAK-6`），重上下文任务优先派子代理（`BREAK-7`），升级与数据不可损（`BREAK-8`）。
