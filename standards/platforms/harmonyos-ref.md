@@ -5,17 +5,17 @@
 
 ## 1. 工程前提与响应式断点
 - **Stage 模型**：仅限 Stage 模型（禁用老旧 FA 模型）；HDS 核心沉浸视效自 API 23 铺开，API 26 补全 `uiMaterial.ImmersiveMaterial`。
-- **响应式 `vp` 断点与安全区**：按窗口宽度断点（Compact < 600vp / Medium 600–840vp / Expanded ≥ 840vp）与系统避让区（状态栏、挖孔、底部导航条）自适应布局，禁止按特定机型像素写死。
+- **响应式 `vp` 断点与安全区（含挖孔全边界铁律）**：按窗口宽度断点（Compact < 600vp / Medium 600–840vp / Expanded ≥ 840vp）与系统避让区（状态栏、挖孔、底部导航条）自适应布局，禁止按特定机型像素写死。计算 `TYPE_CUTOUT` 避让时**严禁只取 `height`/`width`**：顶部必须取 `rect.height > 0 ? (rect.top + rect.height) : 0`、左侧取 `rect.width > 0 ? (rect.left + rect.width) : 0`、底部/右侧按窗口尺寸减 `rect.top`/`rect.left`；沉浸全屏页外层避让区底色必须与内容底色一致，严禁露灰带。
 - **地区与设备差异**：`@kit.UIDesignKit` 仅支持中国境内；沉浸光感材质/多窗/取色器主要限定手机与平板，跨端部署须用 `canIUse` 做系统能力判空降级。
 - **模拟器边界**：x86 模拟器可测结构、文字与防重叠，但**无法渲染**点光源、按压阴影、双边边缘流光、背景流光与沉浸光感材质，光影效果必须上真机（PXV）验证。
 
 ## 2. 官方组件与精确接口规范（`@kit.UIDesignKit` + `@kit.ArkUI`）
 - **顶栏导航（`HdsNavigation` / `HdsNavDestination`）**：
-  - 标题栏支持 `Mini (56vp)` / `Full (112vp)`；配合 `ScrollEffectType.IMMERSIVE_GRADIENT_BLUR` 与 `systemMaterialEffect: { materialType: hdsMaterial.MaterialType.ADAPTIVE, materialLevel: hdsMaterial.MaterialLevel.ADAPTIVE }` 实现滚动模糊联动；
+  - 标题栏支持 `Mini (56vp)` / `Full (112vp)`；纯浅色列表/首页必须用 `ScrollEffectType.COMMON_BLUR` 并同时配 `originalStyle`（根背景色）+ `scrollEffectStyle`（透明底）；`ScrollEffectType.IMMERSIVE_GRADIENT_BLUR` 仅限顶部带深色海报/横幅图的沉浸详情页，严禁套在浅色列表页；配合 `systemMaterialEffect: { materialType: hdsMaterial.MaterialType.ADAPTIVE, materialLevel: hdsMaterial.MaterialLevel.ADAPTIVE }` 实现滚动模糊联动；
   - **必设 `avoidLayoutSafeArea: true`**，否则浮动标题栏会压住首行内容并拦截点击。
 - **底栏页签（`HdsTabs`）**：
-  - 悬浮页签高度 `56vp`（平铺 `48vp`），每项配 `24vp` `SymbolGlyph` 图标 + 2–4 字短标签；
-  - 必须通过 `HdsTabs` + `.barOverlap(true)` + `.barFloatingStyle({ barBottomMargin, systemMaterialEffect })` + `DividerMode` + `HdsTabsController` 实现，滚动列表底部预留避让内边距；**严禁退回实心贴底普通 `Tabs`**。
+  - 多页签应用须以根级 `HdsTabs` 包裹各 Tab 独立 `HdsNavigation`；悬浮页签高度 `56vp`（平铺 `48vp`），每项配 `24vp` `SymbolGlyph` 图标 + 2–4 字短标签；
+  - 必须通过 `HdsTabs` + `.barOverlap(true)` + `.barFloatingStyle({ barBottomMargin, gradientMask, systemMaterialEffect: { materialType: ADAPTIVE, materialLevel: ADAPTIVE } })`（禁将 `IMMERSIVE` 与 `ADAPTIVE` 级别混配）+ `HdsTabsController` 实现，禁写死 `barWidth`，滚动列表底部预留避让内边距；**严禁退回实心贴底普通 `Tabs`**。
 - **操作栏（`HdsActionBar`）**：
   - `@ComponentV2 struct HdsActionBar` 为 V2 组件，**严禁在 V1 `@Component` 中将 `this.xxxBuilder` `@Builder` 直接传给 `primaryButtonBuilder`**（必崩 `Cannot read property bind of undefined`）。
 - **列表、侧栏与辅助组件**：
